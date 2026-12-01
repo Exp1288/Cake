@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Журнал посещаемости</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edee;--s:#fff;--ink:#16222b;--mut:#5d6b75;--line:#cdd6da;--ac:#0f5c63;--acs:#d6ebec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191d;--s:#1a252b;--ink:#e6eef1;--mut:#92a3ab;--line:#2d3b43;--ac:#5fc4cc;--acs:#173a3e}}
+:root[data-theme="dark"]{--bg:#11191d;--s:#1a252b;--ink:#e6eef1;--mut:#92a3ab;--line:#2d3b43;--ac:#5fc4cc;--acs:#173a3e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Golos Text",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header h1{font-size:18px;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.back{border:1px solid var(--line);background:var(--s);border-radius:10px;height:40px;padding:0 14px}
+.hero{background:var(--ac);color:#fff;border-radius:18px;padding:22px 22px 20px;margin-bottom:16px}
+.hero .day{font-size:44px;font-weight:800;line-height:1.05;margin:0}
+.hero .dt{margin:4px 0 14px;opacity:.85}
+.hero .cnt{margin:0;font-weight:500;border-top:1px solid rgba(255,255,255,.35);padding-top:12px}
+.menu{display:grid;gap:10px}
+.mi{text-align:left;background:var(--s);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:12px;padding:16px}
+.mi b{display:block;font-size:18px}.mi span{color:var(--mut);font-size:14px}
+.mi:hover{background:var(--acs)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,textarea{background:var(--s);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:40px;max-width:100%}
+input[type=checkbox]{min-height:0;width:18px;height:18px}
+.tab{border:1px solid var(--line);background:var(--s);border-radius:999px;padding:8px 14px}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.info{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.info b{color:var(--ink);font-size:16px}
+.st{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.nm{font-weight:500;margin-bottom:8px}.n{color:var(--mut);display:inline-block;width:28px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:46px;height:40px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:700}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.rs{width:100%;margin-top:8px}
+.chip.tg{min-width:40px;padding:0 8px;color:var(--mut);font-size:18px}
+.ro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.ro .nm{margin:0}.ro .chip{display:inline-flex;align-items:center;justify-content:center;cursor:default}.why{width:100%;color:var(--mut);font-size:14px}
+.qrb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.qrb img{border-radius:6px;background:#fff;border:1px solid var(--line)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;height:42px;padding:0 16px;font-weight:500}
+.btn.alt{background:var(--s);color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;border:0;color:#b3261e;padding:6px 0}
+.card{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;gap:8px}
+.card input,.card select{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.srow{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow .sy{width:70px;text-align:center;font-weight:700}.mrow label{font-size:14px;display:flex;gap:6px;align-items:center}
+.panel{background:var(--s);border:1px solid var(--line);border-radius:12px;padding:6px 12px 12px;margin-bottom:12px}
+.empty{color:var(--mut);padding:20px 4px}
+.qr{padding:10px;background:#fff;display:inline-block;border-radius:8px;margin-top:8px}
+.wrap{overflow-x:auto;border-radius:8px}
+.paper{display:inline-block;background:#fff;color:#000;padding:14px}
+.paper table{border-collapse:collapse;font-size:12px;white-space:nowrap}
+.paper th,.paper td{border:1px solid #000;padding:3px 6px;text-align:center}
+.paper th{white-space:normal}.pdf th{white-space:nowrap}.paper td.l{text-align:left}.paper th{font-weight:500}.paper td.b{font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<main><header><button class="back" id="back" data-a="home" hidden>Назад</button><h1 id="ttl">Журнал посещаемости</h1><button class="back" id="out" data-a="out" style="margin-left:auto" hidden>Выйти</button></header><div id="app"></div></main>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,collection,setDoc,deleteDoc,onSnapshot,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// ВСТАВЬТЕ СЮДА СВОИ ДАННЫЕ ИЗ FIREBASE (Project settings, Your apps, firebaseConfig)
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyCbkvAeavE26KYJ4U13wICnVKsb2YbP5X4",
+  authDomain:"cake-d9529.firebaseapp.com",
+  projectId:"cake-d9529",
+  storageBucket:"cake-d9529.firebasestorage.app",
+  messagingSenderId:"531492186124",
+  appId:"1:531492186124:web:491ae4a6b8bb75abf46629"
+};
+const ADMIN_EMAIL='admin@bis-journal.app'; // служебная почта администратора (логин admin)
+const $=s=>document.querySelector(s);
+const DAYS=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],DS=['ВС','ПН','ВТ','СР','ЧТ','ПТ','СБ'],ORD=[1,2,3,4,5,6,0];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,8);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dt=s=>new Date(s+'T00:00');
+const addDays=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const monday=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
+const fmt=s=>{const d=dt(s);return DS[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getFullYear()).slice(2)};
+function seed(){
+ const names='Абдисатаров Темирлан,Азаматова Нурайым,Азимбаев Аманбек,Амантурова Асель,Асанбаев Атай,Ахунов Нурбек,Бакытова Айсулуу,Зайнидилова Нурзада,Кадыралиев Баястан,Калиев Берик,Каримбаев Уларбек,Кударов Алымбек,Лома Альмалик,Мадыков Амир,Маратова Камилла,Мирланов Дастан,Нургазиева Акылай,Огобаев Абылай,Орунбаев Арген,Садыков Ажыбек,Чепкасов Михаил,Шакирдинов Азиз'.split(',');
+ const T=['08:30','10:10','11:50','13:30'],P=[[1,'ТМП (лк)','ТМП (лк)'],[1,'Объектно-ориентированное программирование (лк)','ООП (лк)'],[1,'Вероятность и статистика (пр)','Вер-ть Стат (пр)'],[2,'Вероятность и статистика (лк)','Вер-ть Стат (лк)'],[2,'Искусственный интеллект (лб)','ИИ (лб)'],[3,'Компьютерная графика (пр)','Комп.Граф (пр)'],[3,'Компьютерная графика (лб)','Комп.Граф (лб)'],[4,'Искусственный интеллект (лк)','ИИ (лк)'],[4,'Объектно-ориентированное программирование (лб)','ООП (лб)'],[6,'С.Тех (пр)','С.Тех (пр)'],[6,'С.Тех (лк)','С.Тех (лк)'],[6,'ТМП (пр)','ТМП (пр)']];
+ const cnt={};
+ return{group:'БИС-3-25',students:names.map(n=>({id:uid(),name:n})),
+ marks:[{id:'p',s:'+',l:'Присутствовал',p:true,r:false,c:'#1f7a3d'},{id:'a',s:'-',l:'Отсутствовал',p:false,r:false,c:'#b3261e'},{id:'e1',s:'ос-на',l:'Освобождён (на)',p:true,r:false,c:'#a35f00'},{id:'e2',s:'ос-н',l:'Освобождён (н)',p:true,r:false,c:'#8a5a00'},{id:'o',s:'О',l:'По причине',p:true,r:true,c:'#2a4fa8'}],
+ lessons:P.map(([d,s,h])=>{cnt[d]=(cnt[d]||0);return{id:uid(),day:d,time:T[cnt[d]++],subject:s,short:h,teacher:'',room:''}}),rec:{}}}
+const fb=initializeApp(FIREBASE_CONFIG),auth=getAuth(fb),db=getFirestore(fb);
+let S=null,user,lerr='',W={},Q={},repTbl=null,unsubs=[],tmM;const tm={};
+const A=()=>!!user&&user.email===ADMIN_EMAIL;
+const metaRef=()=>doc(db,'journal','meta');
+const metaOf=x=>({group:x.group,students:x.students,marks:x.marks,lessons:x.lessons});
+const merge=()=>{if(S)S.rec=Object.assign({},...Object.values(W))};
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+const save=()=>{if(!S||!A())return;clearTimeout(tmM);tmM=setTimeout(()=>setDoc(metaRef(),metaOf(S)).catch(()=>toast('Не удалось сохранить')),400)};
+const wr=(d,o)=>{if(!A())return;const r={};for(const k in o)r[k]=o[k]?o[k]:deleteField();setDoc(doc(db,'weeks',monday(dt(d))),{r},{merge:true}).catch(()=>toast('Не удалось сохранить отметку'))};
+const loginView=()=>user===null?`<form id="lf" class="card"><b>Вход администратора</b><input id="em" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Логин" aria-label="Логин" required><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Пароль" aria-label="Пароль" required>${lerr?`<p style="color:#b3261e;margin:0">${lerr}</p>`:''}<button class="btn" type="submit">Войти как администратор</button></form><button class="btn alt" style="width:100%" data-a="guest">Войти как обычный пользователь</button>`:`<p class="empty">${lerr||'Загрузка журнала…'}</p>`;
+document.addEventListener('submit',e=>{if(e.target.id!=='lf')return;e.preventDefault();lerr='';const l=$('#em').value.trim().toLowerCase();if(l!=='admin'){lerr='Неверный логин или пароль';render();return}signInWithEmailAndPassword(auth,ADMIN_EMAIL,$('#pw').value).catch(()=>{lerr='Неверный логин или пароль';render()})});
+const delq=id=>{delete Q[id];if(A())deleteDoc(doc(db,'qr',id)).catch(()=>{})};
+function pickQ(id,f){if(!f||!A())return;const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  const d=c.toDataURL('image/jpeg',.82);Q[id]=d;render();setDoc(doc(db,'qr',id),{img:d}).catch(()=>toast('Не удалось сохранить фото'))};
+ im.onerror=()=>toast('Не удалось прочитать фото');im.src=u}
+onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];user=u;S=null;W={};Q={};lerr='';render();if(!u)return;
+ const bad=()=>{lerr='Нет доступа к базе. Проверьте правила Firestore и список почт в них.';render()};
+ unsubs.push(onSnapshot(metaRef(),s=>{
+  if(!s.exists()){setDoc(metaRef(),metaOf(seed()));return}
+  const first=!S;S=Object.assign(S||{rec:{}},s.data());merge();
+  if(first||(!s.metadata.hasPendingWrites&&!typing()))render()},bad));
+ unsubs.push(onSnapshot(collection(db,'weeks'),s=>{W={};s.forEach(d=>{W[d.id]=d.data().r||{}});merge();
+  if(S&&!s.metadata.hasPendingWrites&&!typing())render()},bad));
+ unsubs.push(onSnapshot(collection(db,'qr'),s=>{Q={};s.forEach(d=>{Q[d.id]=d.data().img});if(S&&!s.metadata.hasPendingWrites&&!typing())render()},()=>{}))});
+let view='home',date=iso(new Date()),lid=null,showM=false,wk=monday(new Date()),open={},qo=false;
+const chipH=(x,r,s)=>`<button class="chip${r.m===x.id?' on':''}" style="--c:${x.c}" title="${esc(r.m===x.id&&x.r?(r.r||'Причина не указана'):x.l)}" data-a="set" data-s="${s.id}" data-m="${x.id}">${esc(x.s)}</button>`;
+const lessonsOn=d=>S.lessons.filter(l=>l.day===dt(d).getDay()).sort((a,b)=>a.time.localeCompare(b.time));
+const mk=id=>S.marks.find(m=>m.id===id);
+const key=(d,l,s)=>d+'_'+l+'_'+s;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
+const inp=(c,i,f,v,ph,t)=>`<input ${t?`type="${t}"`:''}${f==='time'?' inputmode="numeric" maxlength="5"':''} value="${esc(v)}" placeholder="${ph||''}" aria-label="${ph||f}" data-c="${c}" data-i="${i}" data-f="${f}">`;
+const TT={home:'Журнал посещаемости',mark:'Отметить присутствующих',sched:'Расписание',stud:'Список студентов',rep:'Журнал и PDF'};
+
+function home(){const d=new Date(),L=lessonsOn(iso(d)),b=(v,t,s)=>`<button class="mi" data-a="go" data-v="${v}"><b>${t}</b><span>${s}</span></button>`;
+ return `<section class="hero"><p class="day">${DAYS[d.getDay()]}</p><p class="dt">${d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}</p><p class="cnt">${L.length?`Пар сегодня: ${L.length} — ${L.map(l=>esc(l.subject)).join(', ')}`:'Сегодня пар нет'}</p></section>
+ <nav class="menu">${A()?b('mark','Отметить присутствующих','Список группы на выбранную пару')+b('sched','Настроить расписание','Дни, время, преподаватели, кабинеты, фото QR-кодов')+b('stud','Настроить список студентов','Имена, количество, название группы'):b('mark','Отметки на сегодня','Кто как отмечен на парах')+b('sched','Расписание','Дни, время, преподаватели, кабинеты')}${b('rep','Журнал за неделю и PDF','Таблица посещаемости, скачать в PDF')}</nav>`}
+
+function mark(){const L=lessonsOn(date);if(!L.find(l=>l.id===lid))lid=L[0]?.id;const l=L.find(x=>x.id===lid);
+ let h=`<div class="bar"><input type="date" id="dsel" value="${date}" aria-label="Дата">${A()?'<button class="btn alt" data-a="togm">Отметки</button>':''}</div>`;
+ if(A()&&showM)h+=`<div class="panel">${S.marks.map(m=>`<div class="mrow"><input class="sy" value="${esc(m.s)}" data-c="marks" data-i="${m.id}" data-f="s" aria-label="Символ">${inp('marks',m.id,'l',m.l,'Описание')}<label><input type="checkbox" ${m.p?'checked':''} data-c="marks" data-i="${m.id}" data-f="p">Засчитывать</label><label><input type="checkbox" ${m.r?'checked':''} data-c="marks" data-i="${m.id}" data-f="r">Причина</label><button class="lnk" data-a="delm" data-i="${m.id}">Удалить</button></div>`).join('')}<div style="margin-top:10px"><button class="btn" data-a="addm">Новая отметка</button></div></div>`;
+ if(!L.length)return h+`<p class="empty">На ${DAYS[dt(date).getDay()].toLowerCase()} пар в расписании нет. Выберите другую дату${A()?' или добавьте пары в расписании':''}.</p>`;
+ h+=`<div class="bar">${L.map(x=>`<button class="tab${x.id===lid?' on':''}" data-a="lid" data-i="${x.id}">${esc(x.time)} ${esc(x.subject)}</button>`).join('')}</div>`;
+ h+=`<div class="info"><b>${esc(l.subject)}</b><br>${esc(l.time)}${l.room?' · каб. '+esc(l.room):''}${l.teacher?' · '+esc(l.teacher):''}${Q[l.id]?`<br><button class="btn alt" style="margin-top:8px" data-a="qr">${qo?'Скрыть QR-код':'QR-код пары'}</button>${qo?`<div class="qr"><img src="${esc(Q[l.id])}" alt="QR-код" style="display:block;max-width:100%;height:auto"></div>`:''}`:''}</div>`;
+ if(A())h+=`<div class="bar"><button class="btn alt" data-a="all">Всем «${esc(mk('p')?.s||'+')}»</button></div>`;
+ return h+S.students.map((s,i)=>{const r=S.rec[key(date,lid,s.id)]||{},m=r.m&&mk(r.m);if(!A())return `<div class="st ro"><div class="nm"><span class="n">${i+1}</span>${esc(s.name)}</div>${m?`<span class="chip on" style="--c:${m.c}" title="${esc(m.r&&r.r?r.r:m.l)}">${esc(m.s)}</span>`:'<span class="n">—</span>'}${m&&m.r&&r.r?`<div class="why">Причина: ${esc(r.r)}</div>`:''}</div>`;
+  return `<div class="st"><div class="nm"><span class="n">${i+1}</span>${esc(s.name)}</div><div class="chips">${S.marks.filter((x,j)=>j<2||open[s.id]||r.m===x.id).map(x=>chipH(x,r,s)).join('')}${S.marks.length>2?`<button class="chip tg" aria-label="Другие отметки" aria-expanded="${!!open[s.id]}" data-a="tg" data-s="${s.id}">${open[s.id]?'⌄':'⌃'}</button>`:''}</div>${m&&m.r?`<input class="rs" placeholder="Причина (видна при наведении на отметку)" value="${esc(r.r||'')}" data-rs="${s.id}">`:''}</div>`}).join('')}
+
+function schedRO(){const d=[...S.lessons].sort((a,b)=>ORD.indexOf(a.day)-ORD.indexOf(b.day)||a.time.localeCompare(b.time));
+ return ORD.map(k=>{const L=d.filter(l=>l.day===k);return L.length?`<div class="card"><b>${DAYS[k]}</b>${L.map(l=>`<div><b>${esc(l.time)}</b> ${esc(l.subject)}<br><span style="color:var(--mut);font-size:14px">${[l.teacher,l.room&&'каб. '+l.room].filter(Boolean).map(esc).join(' · ')}</span></div>`).join('')}</div>`:''}).join('')||'<p class="empty">Расписание пока пустое.</p>'}
+function sched(){if(!A())return schedRO();return `<p class="info">Пары повторяются каждую неделю в выбранный день.</p>`+[...S.lessons].sort((a,b)=>ORD.indexOf(a.day)-ORD.indexOf(b.day)||a.time.localeCompare(b.time)).map(l=>`<div class="card"><div class="g2"><select data-c="lessons" data-i="${l.id}" data-f="day" aria-label="День">${ORD.map(d=>`<option value="${d}"${l.day===d?' selected':''}>${DAYS[d]}</option>`).join('')}</select>${inp('lessons',l.id,'time',l.time,'Время, например 08:30')}</div>${inp('lessons',l.id,'subject',l.subject,'Предмет (полное название, видно на сайте)')}${inp('lessons',l.id,'short',l.short,'Сокращённо для PDF (например Вер-ть)')}${inp('lessons',l.id,'teacher',l.teacher,'Преподаватель')}${inp('lessons',l.id,'room',l.room,'Кабинет')}<div class="qrb">${Q[l.id]?`<img src="${esc(Q[l.id])}" alt="QR-код" height="64">`:''}<label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">${Q[l.id]?'Заменить фото QR-кода':'Добавить фото QR-кода'}<input type="file" accept="image/*" data-qf="${l.id}" hidden></label>${Q[l.id]?`<button class="lnk" data-a="delq" data-i="${l.id}">Убрать фото</button>`:''}</div><div><button class="lnk" data-a="dell" data-i="${l.id}">Удалить пару</button></div></div>`).join('')+`<button class="btn" data-a="addl">Добавить пару</button>`}
+
+function stud(){return `<div class="card"><input value="${esc(S.group)}" placeholder="Название группы" aria-label="Группа" data-c="g" data-f="group"></div>`+S.students.map((s,i)=>`<div class="srow"><span class="n">${i+1}</span>${inp('students',s.id,'name',s.name,'Фамилия Имя')}<button class="lnk" data-a="dels" data-i="${s.id}">Удалить</button></div>`).join('')+`<div class="bar" style="margin-top:12px"><button class="btn" data-a="adds">Добавить студента</button></div><div class="card"><textarea id="bulk" rows="4" placeholder="Вставить список: один студент на строку"></textarea><div><button class="btn alt" data-a="bulk">Добавить список</button></div></div>`}
+
+function cols(){const o=[];for(let k=0;k<6;k++){const d=addDays(wk,k),L=lessonsOn(d);if(L.length)o.push({d,L})}return o}
+function rep(){const C=cols(),held=(d,l)=>S.students.some(s=>S.rec[key(d,l.id,s.id)]),flat=C.flatMap(c=>c.L.map(l=>[c.d,l]));
+ const pc=s=>{const hs=flat.filter(([d,l])=>held(d,l));if(!hs.length)return null;return hs.filter(([d,l])=>{const r=S.rec[key(d,l.id,s.id)];return r&&mk(r.m)?.p}).length/hs.length*100};
+ const ps=S.students.map(pc),v=ps.filter(x=>x!==null),tot=v.length?v.reduce((a,b)=>a+b,0)/v.length:null,f=x=>x===null?'':x.toFixed(1)+'%';
+ const nav=`<div class="bar"><button class="btn alt" data-a="wk" data-n="-7">Прошлая неделя</button><b>${fmt(wk)} – ${fmt(addDays(wk,5))}</b><button class="btn alt" data-a="wk" data-n="7">Следующая</button></div>`;
+ if(!flat.length)return nav+'<p class="empty">На этой неделе нет пар в расписании.</p>';
+ repTbl=sh=>`<table id="tbl"><tr><th rowspan="2">${esc(S.group)}<br>№ ФИО</th>${C.map(c=>`<th colspan="${c.L.length}">${fmt(c.d)}</th>`).join('')}<th rowspan="2">% Пос-ти</th></tr><tr>${flat.map(([d,l])=>`<th>${esc(sh?(l.short||l.subject):l.subject)}</th>`).join('')}</tr>${S.students.map((s,i)=>`<tr><td class="l">${i+1}&nbsp; ${esc(s.name)}</td>${flat.map(([d,l])=>{const r=S.rec[key(d,l.id,s.id)],m=r&&mk(r.m);return `<td class="b">${m?esc(m.s):''}</td>`}).join('')}<td>${f(ps[i])}</td></tr>`).join('')}<tr><td colspan="${flat.length+1}" style="border:0"></td><td class="b" style="white-space:normal">Общая пос-ть: ${f(tot)}</td></tr></table>`;
+ return nav+`<div class="bar"><button class="btn" data-a="pdf">Скачать PDF</button></div><div class="wrap"><div class="paper">${repTbl(false)}</div></div>`}
+
+function render(){$('#out').hidden=!user;$('#out').textContent='Выйти ('+(A()?'админ':'пользователь')+')';if(!S){$('#app').innerHTML=loginView();$('#back').hidden=true;$('#ttl').textContent='Журнал посещаемости';return}
+ $('#app').innerHTML=({home,mark,sched,stud,rep}[view])();$('#back').hidden=view==='home';$('#ttl').textContent=!A()&&view==='mark'?'Отметки':TT[view]}
+function go(v){if(!A()&&v==='stud')return;if(v==='mark'){date=iso(new Date());wk=monday(new Date())}view=v;render();scrollTo(0,0)}
+
+async function pdf(){if(!repTbl)return;toast('Готовлю PDF…');const box=document.createElement('div');
+ try{
+  box.id='pdfbox';box.className='paper pdf';box.style.cssText='position:fixed;left:-20000px;top:0;width:max-content';box.innerHTML=repTbl(true);document.body.appendChild(box);
+  const cv=await html2canvas(box,{scale:2,backgroundColor:'#fff',onclone:d=>{const e=d.getElementById('pdfbox');e.style.left='0';e.style.top='0'}}),doc=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const m=10;let w=297-2*m,h=cv.height*w/cv.width;if(h>210-2*m){h=210-2*m;w=cv.width*h/cv.height}
+  doc.addImage(cv.toDataURL('image/png'),'PNG',m,m,w,h);
+  doc.save('zhurnal_'+wk+'.pdf');toast('PDF сохранён')
+ }catch(e){toast('Не удалось создать PDF')}finally{box.remove()}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i;
+ if(a==='out')return signOut(auth);if(a==='guest')return signInAnonymously(auth).catch(()=>{lerr='Не удалось войти. В Firebase должен быть включён анонимный вход.';render()});if(!A()&&!['home','go','lid','qr','wk','pdf'].includes(a))return;if(a==='home')return go('home');if(a==='go')return go(b.dataset.v);
+ if(a==='togm'){showM=!showM}
+ else if(a==='lid'){lid=i;qo=false}
+ else if(a==='tg'){open[b.dataset.s]=!open[b.dataset.s]}
+ else if(a==='set'){const k=key(date,lid,b.dataset.s),r=S.rec[k];if(r&&r.m===b.dataset.m)delete S.rec[k];else S.rec[k]={m:b.dataset.m,r:r?.r||''};wr(date,{[k]:S.rec[k]||null});render();const f=$(`[data-rs="${b.dataset.s}"]`);if(f&&!f.value)f.focus();return}
+ else if(a==='all'){const o={};S.students.forEach(s=>{const k=key(date,lid,s.id);if(!S.rec[k])o[k]=S.rec[k]={m:'p',r:''}});wr(date,o)}
+ else if(a==='qr'){qo=!qo}
+ else if(a==='addm'){S.marks.push({id:uid(),s:'?',l:'',p:false,r:false,c:'#6b3fa0'});save()}
+ else if(a==='delm'){if(S.marks.length>1&&confirmDel()){S.marks=S.marks.filter(m=>m.id!==i);save()}}
+ else if(a==='addl'){S.lessons.push({id:uid(),day:1,time:'08:30',subject:'',short:'',teacher:'',room:''});save()}
+ else if(a==='dell'){S.lessons=S.lessons.filter(l=>l.id!==i);save();delq(i)}
+ else if(a==='delq'){delq(i)}
+ else if(a==='adds'){S.students.push({id:uid(),name:''});save()}
+ else if(a==='dels'){S.students=S.students.filter(s=>s.id!==i);save()}
+ else if(a==='bulk'){$('#bulk').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(n=>S.students.push({id:uid(),name:n}));save()}
+ else if(a==='wk'){wk=addDays(wk,+b.dataset.n)}
+ else if(a==='pdf')return pdf();
+ render();if(a==='adds'||a==='addl'){const x=[...document.querySelectorAll('[data-f="name"],[data-f="subject"]')].pop();x&&x.focus()}});
+function confirmDel(){return true}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.qf){pickQ(t.dataset.qf,t.files[0]);return}if(t.dataset.f==='time'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value))toast('Время нужно писать так: 08:30');if(t.id==='dsel'){if(t.value){date=t.value;wk=monday(dt(date));render()}return}
+ if(t.dataset.f){const c=t.dataset.c,o=c==='g'?S:S[c].find(x=>x.id===t.dataset.i);if(!o)return;let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.f==='day')v=+v;o[t.dataset.f]=v;save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='time'){let v=t.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+':'+v.slice(2);t.value=v}
+ if(t.dataset.rs){const r=S.rec[key(date,lid,t.dataset.rs)];if(r){r.r=t.value;const k=key(date,lid,t.dataset.rs);clearTimeout(tm[k]);tm[k]=setTimeout(()=>wr(date,{[k]:r}),400)}}
+ else if(t.dataset.f&&t.type!=='checkbox'&&t.tagName!=='SELECT'&&t.type!=='date'){const c=t.dataset.c,o=c==='g'?S:S[c].find(x=>x.id===t.dataset.i);if(o){o[t.dataset.f]=t.value;save()}}});
+render();
+</script></body></html>
