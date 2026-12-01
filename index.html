@@ -150,7 +150,7 @@ function mark(){const L=lessonsOn(date);if(!L.find(l=>l.id===lid))lid=L[0]?.id;c
  if(!L.length)return h+`<p class="empty">На ${DAYS[dt(date).getDay()].toLowerCase()} пар в расписании нет. Выберите другую дату${A()?' или добавьте пары в расписании':''}.</p>`;
  h+=`<div class="bar">${L.map(x=>`<button class="tab${x.id===lid?' on':''}" data-a="lid" data-i="${x.id}">${esc(x.time)} ${esc(x.subject)}</button>`).join('')}</div>`;
  h+=`<div class="info"><b>${esc(l.subject)}</b><br>${esc(l.time)}${l.room?' · каб. '+esc(l.room):''}${l.teacher?' · '+esc(l.teacher):''}</div>`;
- if(A())h+=`<div class="bar"><button class="btn alt" data-a="all">Всем «${esc(S.marks[0]?.s)}»</button><button class="btn alt" data-a="allm">Остальным «${esc(S.marks[1]?.s)}»</button></div>`;
+ if(A())h+=`<div class="bar"><button class="btn alt" data-a="all">Всем «${esc(S.marks[0]?.s)}»</button><button class="btn alt" data-a="allm">Остальным «${esc(S.marks[1]?.s)}»</button><button class="btn alt" data-a="clr">Очистить отметки</button></div>`;
  return h+S.students.map((s,i)=>{const r=S.rec[key(date,lid,s.id)]||{},m=r.m&&mk(r.m);if(!A())return `<div class="st ro"><div class="nm"><span class="n">${i+1}</span>${esc(s.name)}</div>${m?`<span class="chip on" style="--c:${m.c}" title="${esc(m.r&&r.r?r.r:m.l)}">${esc(m.s)}</span>`:'<span class="n">—</span>'}${m&&m.r&&r.r?`<div class="why">Причина: ${esc(r.r)}</div>`:''}</div>`;
   return `<div class="st"><div class="nm"><span class="n">${i+1}</span>${esc(s.name)}</div><div class="chips">${S.marks.filter((x,j)=>j<2||open[s.id]||r.m===x.id).map(x=>chipH(x,r,s)).join('')}${S.marks.length>2?`<button class="chip tg" aria-label="Другие отметки" aria-expanded="${!!open[s.id]}" data-a="tg" data-s="${s.id}">${open[s.id]?'⌄':'⌃'}</button>`:''}</div>${m&&m.r?`<input class="rs" placeholder="Причина (видна при наведении на отметку)" value="${esc(r.r||'')}" data-rs="${s.id}">`:''}</div>`}).join('')}
 
@@ -185,6 +185,9 @@ function rep(){const to=addDays(wk,6),{flat}=calc(wk,to),ov=PO[wk]||{};
  return pdfCard()+nav+`<div class="bar"><button class="btn" data-a="pdfw">Скачать PDF</button>${A()?'<button class="btn alt" data-a="pset">Настроить PDF</button>':''}${A()&&Object.keys(ov).length?'<button class="btn alt" data-a="poreset">Сбросить свои проценты</button>':''}</div>${A()&&showP?pdfSet():''}${A()?'<p class="hint">Процент можно поправить вручную: нажмите на число в таблице.</p>':''}<div class="wrap"><div class="paper">${tbl(wk,to,{sh:false,ov,edit:A()})}</div></div>`}
 function per(){const {flat}=calc(pf,pt,false),P=S.pdf;
  return pdfCard()+`<div class="bar"><label class="cap">С<input type="date" id="pf" value="${pf}"></label><label class="cap">По<input type="date" id="pt" value="${pt}"></label></div><div class="bar"><button class="btn" data-a="pdfc">PDF: проценты</button><button class="btn alt" data-a="pdfp">PDF: таблица</button></div><label class="cap" style="max-width:260px;margin-bottom:12px">Порог для «+», %<input inputmode="numeric" value="${esc(P.th)}" data-c="pdf" data-f="th"${A()?'':' disabled'}></label>${flat.length?`<div class="wrap"><div class="paper">${tbl(pf,pt,{sh:false})}</div></div>`:'<p class="empty">В этом периоде нет пар в расписании.</p>'}`}
+function clearDay(){const ks=Object.keys(S.rec).filter(k=>k.startsWith(date+'_'));if(!ks.length){toast('Отметок за этот день нет');return}
+ if(!confirm('Очистить все отметки за '+fmt(date)+' (всего '+ks.length+')? Отменить это будет нельзя.'))return;
+ const o={};ks.forEach(k=>{delete S.rec[k];o[k]=null});wr(date,o);toast('Отметки за день очищены')}
 function fill(i){const m=S.marks[i];if(!m)return;const o={};S.students.forEach(s=>{const k=key(date,lid,s.id);if(!S.rec[k])o[k]=S.rec[k]={m:m.id,r:''}});wr(date,o)}
 
 function render(){$('#out').hidden=!user;$('#out').textContent='Выйти ('+(A()?'админ':'пользователь')+')';if(!S){$('#app').innerHTML=loginView();$('#back').hidden=true;$('#ttl').textContent='Журнал посещаемости';return}
@@ -211,6 +214,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='lid'){lid=i}
  else if(a==='tg'){open[b.dataset.s]=!open[b.dataset.s]}
  else if(a==='set'){const k=key(date,lid,b.dataset.s),r=S.rec[k];if(r&&r.m===b.dataset.m)delete S.rec[k];else S.rec[k]={m:b.dataset.m,r:r?.r||''};wr(date,{[k]:S.rec[k]||null});render();const f=$(`[data-rs="${b.dataset.s}"]`);if(f&&!f.value)f.focus();return}
+ else if(a==='clr'){clearDay()}
  else if(a==='all'){fill(0)}
  else if(a==='allm'){fill(1)}
  else if(a==='addm'){S.marks.push({id:uid(),s:'?',l:'',p:false,r:false,c:'#6b3fa0'});save()}
